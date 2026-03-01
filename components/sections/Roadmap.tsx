@@ -1,6 +1,10 @@
+import Image from "next/image";
 import { Check, Circle } from "lucide-react";
 import { RevealWrapper } from "@/components/ui/RevealWrapper";
 import { SectionChip } from "@/components/ui/SectionChip";
+
+// Изображение процесса производства: загрузите в public/images/roadmap-manufacturing.jpg (или .png)
+const MANUFACTURING_IMAGE = "/images/roadmap-manufacturing.jpg";
 
 const steps = [
   {
@@ -64,19 +68,34 @@ const steps = [
 export function Roadmap() {
   return (
     <section id="roadmap" className="bg-white px-6 py-24 md:px-12 md:py-[96px]">
-      <RevealWrapper>
-        <SectionChip>Technology Roadmap</SectionChip>
-      </RevealWrapper>
-      <RevealWrapper delay={0.08}>
-        <h2
-          className="mb-3.5 text-ink font-extrabold leading-[1.05] tracking-[-1.8px]"
-          style={{ fontSize: "clamp(32px, 4vw, 52px)" }}
-        >
-          From lab to <em className="font-serif font-normal italic text-sun">manufacturing.</em>
-          <br />
-          Milestone by milestone.
-        </h2>
-      </RevealWrapper>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-stretch md:gap-8">
+        <div className="flex flex-col">
+          <RevealWrapper>
+            <SectionChip>Technology Roadmap</SectionChip>
+          </RevealWrapper>
+          <RevealWrapper delay={0.08}>
+            <h2
+              className="mt-3.5 text-ink font-extrabold leading-[1.05] tracking-[-1.8px] md:mt-4"
+              style={{ fontSize: "clamp(32px, 4vw, 52px)" }}
+            >
+              From lab to <em className="font-serif font-normal italic text-sun">manufacturing.</em>
+              <br />
+              Milestone by milestone.
+            </h2>
+          </RevealWrapper>
+        </div>
+        <RevealWrapper delay={0.12} className="min-h-[200px] md:min-h-0">
+          <div className="relative h-full min-h-[200px] w-full overflow-hidden rounded-[var(--r-lg)] border border-[var(--border)] bg-bg md:min-h-[220px]">
+            <Image
+              src={MANUFACTURING_IMAGE}
+              alt="Manufacturing process"
+              fill
+              className="object-cover object-center"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          </div>
+        </RevealWrapper>
+      </div>
       <div className="mt-14 flex gap-3 overflow-x-auto pb-2">
         {steps.map((step) => (
           <div

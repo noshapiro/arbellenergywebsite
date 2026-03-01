@@ -16,7 +16,7 @@ function calcFarmProfit(eff: number): number {
 const MAX_PROFIT = 900;
 const existingProfit = 100;
 
-export function FarmSlider() {
+export function FarmSlider({ compact }: { compact?: boolean }) {
   const [efficiency, setEfficiency] = useState(22);
 
   const profit = useCallback(
@@ -29,16 +29,20 @@ export function FarmSlider() {
   const arbellH = Math.max(8, (arbellProfit / MAX_PROFIT) * 96);
 
   return (
-    <div className="rounded-[var(--r-xl)] border border-[var(--border)] bg-white p-6 shadow-[var(--shadow)] md:p-8">
+    <div
+      className={`rounded-[var(--r-xl)] border border-[var(--border)] bg-white shadow-[var(--shadow)] ${
+        compact ? "p-4 md:p-5" : "p-6 md:p-8"
+      }`}
+    >
       <div className="mb-1 flex items-center gap-2">
-        <span className="text-[15px] font-bold text-ink">
+        <span className={`font-bold text-ink ${compact ? "text-[14px]" : "text-[15px]"}`}>
           Live Farm Profit Model
         </span>
         <span className="rounded-full border border-[#B8E8D0] bg-[var(--green-bg)] px-2 py-0.5 text-[10px] font-bold tracking-wider text-green">
           ● LIVE
         </span>
       </div>
-      <p className="mb-5 text-xs text-muted">
+      <p className={`text-xs text-muted ${compact ? "mb-3" : "mb-5"}`}>
         Adjust efficiency to see farm economics change in real time
       </p>
       <div className="mb-2 flex items-center gap-3">
@@ -57,7 +61,7 @@ export function FarmSlider() {
           {efficiency}%
         </span>
       </div>
-      <div className="mt-8 flex gap-3">
+      <div className={`flex gap-3 ${compact ? "mt-5" : "mt-8"}`}>
         <div className="flex-1 text-center">
           <div
             className="flex h-[100px] items-end justify-center pb-2"
@@ -103,7 +107,7 @@ export function FarmSlider() {
           </div>
         </div>
       </div>
-      <p className="mt-2.5 text-[11px] text-muted">
+      <p className={`text-[11px] text-muted ${compact ? "mt-2" : "mt-2.5"}`}>
         ¹ 25 Acre US PV farm · 25% capacity factor · $58/MWh · 25% panel cost
         reduction with Arbell
       </p>
