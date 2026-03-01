@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arbell Energy — Harnessing the Full Power of the Sun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --white:#FFFFFF;
+  --bg:#F7F6F3;
+  --bg2:#EFEDE8;
+  --ink:#0F0F0E;
+  --ink2:#2C2C2A;
+  --muted:#7A7870;
+  --border:#E2E0DA;
+  --border2:#D0CEC8;
+  --sun:#E8830A;
+  --sun-light:#FFF0DC;
+  --sun-mid:#FDDCAA;
+  --sun-dark:#C46E00;
+  --green:#1A7A4A;
+  --green-bg:#EBF7F1;
+  --r:12px;
+  --r-lg:20px;
+  --r-xl:28px;
+  --shadow:0 1px 3px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg:0 2px 8px rgba(0,0,0,0.06),0 12px 40px rgba(0,0,0,0.1);
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:'Manrope',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.5;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(247,246,243,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:68px;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;
+}
+.nav-logo-mark{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.nav-logo-mark svg{width:18px;height:18px}
+.nav-logo-name{
+  font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-0.3px;
+}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-link{
+  font-size:14px;font-weight:500;color:var(--muted);
+  text-decoration:none;padding:7px 14px;border-radius:8px;
+  transition:color 0.18s,background 0.18s;
+}
+.nav-link:hover{color:var(--ink);background:var(--bg2)}
+.nav-cta{
+  margin-left:12px;
+  background:var(--ink);color:var(--white);
+  font-size:13px;font-weight:700;letter-spacing:-0.1px;
+  padding:9px 20px;border-radius:10px;text-decoration:none;
+  transition:background 0.2s,transform 0.15s,box-shadow 0.2s;
+  box-shadow:0 1px 2px rgba(0,0,0,0.15);
+}
+.nav-cta:hover{background:var(--ink2);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+
+/* ── HERO ── */
+#hero{
+  padding:72px 48px 80px;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:60px;
+  align-items:center;
+  min-height:calc(100vh - 68px);
+  position:relative;
+  overflow:hidden;
+}
+.hero-bg-shape{
+  position:absolute;
+  top:-100px;right:-80px;
+  width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--sun-light) 0%,rgba(253,220,170,0.2) 50%,transparent 75%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--sun-light);
+  border:1px solid var(--sun-mid);
+  border-radius:100px;
+  padding:5px 14px 5px 8px;
+  font-size:12px;font-weight:600;color:var(--sun-dark);
+  margin-bottom:24px;
+}
+.hero-badge-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--sun);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero-h1{
+  font-size:clamp(44px,5.5vw,72px);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-2.5px;
+  color:var(--ink);
+  margin-bottom:20px;
+}
+.hero-h1 em{
+  font-family:'Instrument Serif',serif;
+  font-style:italic;
+  font-weight:400;
+  color:var(--sun);
+}
+.hero-sub{
+  font-size:17px;font-weight:400;
+  color:var(--muted);line-height:1.65;
+  max-width:520px;margin-bottom:36px;
+}
+.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:52px}
+.btn-primary{
+  background:var(--ink);color:var(--white);
+  font-size:14px;font-weight:700;letter-spacing:-0.1px;
+  padding:13px 26px;border-radius:12px;text-decoration:none;
+  transition:all 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.18);
+  display:inline-flex;align-items:center;gap:7px;
+  border:none;cursor:pointer;
+}
+.btn-primary:hover{background:var(--ink2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.18)}
+.btn-secondary{
+  background:var(--white);color:var(--ink);
+  font-size:14px;font-weight:600;
+  padding:13px 26px;border-radius:12px;text-decoration:none;
+  border:1px solid var(--border2);
+  transition:all 0.2s;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.btn-secondary:hover{border-color:var(--ink);background:var(--bg);transform:translateY(-1px)}
+.btn-outline-sun{
+  background:transparent;color:var(--sun-dark);
+  font-size:13px;font-weight:700;
+  padding:10px 22px;border-radius:10px;text-decoration:none;
+  border:1.5px solid var(--sun);
+  transition:all 0.2s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn-outline-sun:hover{background:var(--sun-light);transform:translateY(-1px)}
+.hero-stats{
+  display:flex;gap:0;
+  border:1px solid var(--border);border-radius:var(--r-lg);
+  overflow:hidden;background:var(--bg);
+}
+.h-stat{
+  flex:1;padding:18px 20px;
+  border-right:1px solid var(--border);
+}
+.h-stat:last-child{border-right:none}
+.h-stat-val{
+  font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-1px;line-height:1;
+  margin-bottom:3px;
+}
+.h-stat-val span{color:var(--sun)}
+.h-stat-label{font-size:11px;font-weight:500;color:var(--muted);line-height:1.3}
+
+/* Hero right visual */
+.hero-visual{
+  position:relative;z-index:1;
+}
+.hero-img-wrap{
+  width:100%;border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  aspect-ratio:4/5;
+  background:linear-gradient(135deg,#FFF5E6 0%,#FFE4A8 40%,#E8830A 100%);
+  display:flex;flex-direction:column;
+  justify-content:flex-end;padding:28px;
+  position:relative;
+}
+.hero-img-panel{
+  position:absolute;inset:0;overflow:hidden;border-radius:var(--r-xl);
+}
+.solar-illustration{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 20%,#FFD060 0%,#E8830A 40%,#C46E00 70%,#1a1a1a 100%);
+}
+.solar-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.08) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.solar-circle{
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.15);
+}
+.solar-circle:nth-child(1){width:300px;height:300px;top:-60px;left:50%;transform:translateX(-50%)}
+.solar-circle:nth-child(2){width:500px;height:500px;top:-160px;left:50%;transform:translateX(-50%)}
+.solar-circle:nth-child(3){width:700px;height:700px;top:-260px;left:50%;transform:translateX(-50%)}
+.hero-card-float{
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(16px);
+  border-radius:14px;
+  padding:16px 20px;
+  box-shadow:0 4px 24px rgba(0,0,0,0.12);
+  position:relative;z-index:2;
+}
+.hcf-label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px}
+.hcf-val{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-0.8px}
+.hcf-sub{font-size:12px;color:var(--green);font-weight:600;margin-top:2px;display:flex;align-items:center;gap:4px}
+.hero-card-float2{
+  position:absolute;top:28px;right:-24px;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(16px);
+  border-radius:14px;
+  padding:14px 18px;
+  box-shadow:0 4px 24px rgba(0,0,0,0.12);
+  z-index:3;
+}
+.hcf2-label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:4px}
+.hcf2-row{display:flex;align-items:center;gap:8px}
+.hcf2-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--sun-light);
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.hcf2-val{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-0.5px}
+.hcf2-sub{font-size:11px;color:var(--muted);margin-top:1px}
+
+/* ── LOGOS BAR ── */
+#logos{
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  padding:24px 48px;
+  display:flex;align-items:center;gap:40px;overflow-x:auto;
+}
+.logos-label{
+  font-size:12px;font-weight:600;color:var(--muted);
+  white-space:nowrap;letter-spacing:0.2px;
+  flex-shrink:0;margin-right:8px;
+}
+.logo-item{
+  display:flex;align-items:center;gap:9px;
+  white-space:nowrap;flex-shrink:0;
+  opacity:0.55;transition:opacity 0.2s;
+}
+.logo-item:hover{opacity:1}
+.logo-icon{
+  width:28px;height:28px;border-radius:6px;
+  background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.logo-text{font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:-0.2px}
+
+/* ── SECTION BASE ── */
+.section{padding:96px 48px}
+.section-sm{padding:64px 48px}
+.s-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:100px;padding:4px 12px;
+  font-size:12px;font-weight:600;color:var(--muted);
+  margin-bottom:18px;
+  letter-spacing:0.1px;
+}
+.s-chip .dot{width:5px;height:5px;border-radius:50%;background:var(--sun)}
+.s-h2{
+  font-size:clamp(32px,4vw,52px);font-weight:800;
+  letter-spacing:-1.8px;line-height:1.05;
+  color:var(--ink);margin-bottom:14px;
+}
+.s-h2 em{
+  font-family:'Instrument Serif',serif;
+  font-style:italic;font-weight:400;
+  color:var(--sun);
+}
+.s-p{
+  font-size:16px;font-weight:400;color:var(--muted);
+  line-height:1.65;max-width:560px;
+}
+
+/* ── PROBLEM ── */
+#problem{background:var(--white)}
+.problem-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:56px;align-items:start;margin-top:56px;
+}
+.problem-intro{
+  font-size:18px;font-weight:400;color:var(--muted);
+  line-height:1.7;
+}
+.problem-intro strong{color:var(--ink);font-weight:700}
+.problem-cards{display:flex;flex-direction:column;gap:12px}
+.prob-card{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:24px 28px;
+  display:flex;gap:18px;align-items:flex-start;
+  transition:border-color 0.2s,box-shadow 0.2s,transform 0.2s;
+}
+.prob-card:hover{
+  border-color:var(--border2);
+  box-shadow:var(--shadow);
+  transform:translateX(4px);
+}
+.prob-num{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--bg2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:var(--muted);
+  flex-shrink:0;
+}
+.prob-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.prob-body{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* ── SOLUTION ── */
+#solution{background:var(--bg)}
+.solution-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:56px;align-items:center;margin-top:56px;
+}
+.solution-visual{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.sv-top{
+  padding:28px;
+  background:linear-gradient(135deg,var(--sun-light),var(--sun-mid));
+  border-bottom:1px solid var(--border);
+}
+.sv-top-label{font-size:11px;font-weight:700;color:var(--sun-dark);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:12px}
+.eff-bars{display:flex;flex-direction:column;gap:14px}
+.eff-row2{display:flex;flex-direction:column;gap:6px}
+.eff-meta{display:flex;justify-content:space-between;align-items:center}
+.eff-name2{font-size:13px;font-weight:600;color:var(--ink2)}
+.eff-pct2{font-size:13px;font-weight:800;color:var(--ink)}
+.eff-track{height:6px;background:rgba(0,0,0,0.08);border-radius:3px;overflow:hidden}
+.eff-fill{height:100%;border-radius:3px;width:0;transition:width 1.4s cubic-bezier(0.16,1,0.3,1)}
+.ef-si{background:rgba(0,0,0,0.25)}
+.ef-latest{background:linear-gradient(90deg,#C46E00,#E8830A)}
+.ef-qd{background:linear-gradient(90deg,#E8830A,#FFB830)}
+.sv-bottom{padding:24px 28px}
+.sv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sv-item{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--r);padding:16px;
+  transition:border-color 0.2s;
+}
+.sv-item:hover{border-color:var(--border2)}
+.sv-icon{font-size:20px;margin-bottom:8px}
+.sv-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.sv-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+.solution-content .pillar-list{display:flex;flex-direction:column;gap:0;margin-top:0}
+.pillar2{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:20px 0;border-bottom:1px solid var(--border);
+}
+.pillar2:last-child{border-bottom:none}
+.pillar2-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--sun-light);border:1px solid var(--sun-mid);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.pillar2-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.pillar2-body{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ── NUMBERS BAND ── */
+#numbers{
+  background:var(--ink);
+  padding:72px 48px;
+}
+.numbers-inner{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:var(--r-xl);overflow:hidden;
+}
+.n-cell{
+  padding:40px 36px;
+  background:var(--ink);
+  transition:background 0.2s;
+}
+.n-cell:hover{background:#1a1a18}
+.n-big{
+  font-size:clamp(44px,5vw,64px);font-weight:800;
+  letter-spacing:-2px;line-height:1;
+  color:var(--white);margin-bottom:10px;
+}
+.n-big span{color:var(--sun)}
+.n-label{font-size:15px;font-weight:600;color:rgba(255,255,255,0.7);margin-bottom:4px}
+.n-desc{font-size:12px;color:rgba(255,255,255,0.35);line-height:1.5}
+
+/* ── QUOTE ── */
+#quote{
+  background:var(--sun-light);
+  border-top:1px solid var(--sun-mid);
+  border-bottom:1px solid var(--sun-mid);
+  padding:80px 48px;
+}
+.quote-inner{max-width:800px;margin:0 auto;text-align:center}
+.quote-logo{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:100px;padding:6px 16px;
+  font-size:12px;font-weight:700;color:var(--ink2);
+  margin-bottom:28px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.06);
+}
+.quote-text{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(24px,3.5vw,38px);
+  font-weight:400;font-style:italic;
+  color:var(--ink);line-height:1.35;
+  margin-bottom:28px;
+}
+.quote-highlight{color:var(--sun-dark)}
+.quote-attr{
+  font-size:14px;font-weight:600;color:var(--muted);
+}
+.quote-divider{
+  width:40px;height:2px;background:var(--sun);
+  margin:16px auto;border-radius:1px;
+}
+
+/* ── TECH TABLE ── */
+#technology{background:var(--white)}
+.tech-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:56px;align-items:start;margin-top:56px;
+}
+.comp-wrap{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--r-xl);overflow:hidden;
+}
+.comp-table2{width:100%;border-collapse:collapse}
+.comp-table2 thead th{
+  padding:14px 20px;text-align:left;
+  font-size:11px;font-weight:700;letter-spacing:0.5px;
+  text-transform:uppercase;color:var(--muted);
+  background:var(--bg2);border-bottom:1px solid var(--border);
+}
+.comp-table2 thead th.arbell-th{
+  background:var(--ink);color:rgba(255,255,255,0.7);
+}
+.comp-table2 tbody td{
+  padding:16px 20px;
+  font-size:14px;font-weight:500;color:var(--muted);
+  border-bottom:1px solid var(--border);
+  vertical-align:middle;
+}
+.comp-table2 tbody tr:last-child td{border-bottom:none}
+.comp-table2 tbody td:first-child{color:var(--ink);font-weight:600}
+.comp-table2 tbody td.arbell-td{
+  background:var(--sun-light);
+  color:var(--sun-dark);font-weight:700;
+}
+.check2{color:var(--green);font-size:15px}
+.cross2{color:var(--border2);font-size:15px}
+
+.tech-features2{display:flex;flex-direction:column;gap:16px}
+.tf-card{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:24px;
+  transition:border-color 0.2s,box-shadow 0.2s,transform 0.2s;
+}
+.tf-card:hover{
+  border-color:var(--border2);
+  box-shadow:var(--shadow);
+  transform:translateY(-2px);
+}
+.tf-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.tf-badge{
+  background:var(--sun-light);border:1px solid var(--sun-mid);
+  border-radius:8px;padding:4px 10px;
+  font-size:11px;font-weight:800;color:var(--sun-dark);letter-spacing:0.3px;
+}
+.tf-title2{font-size:15px;font-weight:700;color:var(--ink)}
+.tf-body2{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ── MARKET ── */
+#market{background:var(--bg)}
+.market-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:56px;align-items:start;margin-top:56px;
+}
+.market-left{}
+.tam-funnel{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+.tam-row{
+  border-radius:var(--r-lg);padding:18px 22px;
+  display:flex;justify-content:space-between;align-items:center;
+  border:1px solid;
+}
+.tam-row.t1{background:#1a1a18;border-color:#333330;color:var(--white)}
+.tam-row.t2{background:var(--ink2);border-color:#3a3a38;color:rgba(255,255,255,0.9)}
+.tam-row.t3{background:var(--sun-light);border-color:var(--sun-mid);color:var(--ink)}
+.tam-tag{
+  font-size:10px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;opacity:0.6;
+  border:1px solid currentColor;border-radius:5px;
+  padding:2px 7px;
+}
+.tam-tag.t3{color:var(--sun-dark);border-color:var(--sun);opacity:1}
+.tam-amount{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1}
+.tam-amount.t3{color:var(--sun-dark)}
+.tam-desc{font-size:12px;opacity:0.6;margin-top:2px}
+.tam-desc.t3{color:var(--muted);opacity:1}
+
+.market-right{}
+.market-stats-grid{display:flex;flex-direction:column;gap:12px}
+.ms-row{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r);padding:16px 20px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:border-color 0.2s;
+}
+.ms-row:hover{border-color:var(--border2)}
+.ms-label2{font-size:14px;font-weight:500;color:var(--muted)}
+.ms-val2{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-0.5px}
+
+/* FARM SLIDER */
+.farm-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:28px;
+  margin-top:16px;
+  box-shadow:var(--shadow);
+}
+.farm-card-title{
+  font-size:15px;font-weight:700;color:var(--ink);
+  margin-bottom:4px;
+  display:flex;align-items:center;gap:8px;
+}
+.live-pill{
+  background:var(--green-bg);border:1px solid #B8E8D0;
+  border-radius:100px;padding:2px 8px;
+  font-size:10px;font-weight:700;color:var(--green);letter-spacing:0.3px;
+}
+.farm-sub{font-size:12px;color:var(--muted);margin-bottom:20px}
+.farm-slider-row{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.farm-slider-lbl{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;min-width:120px}
+input[type=range]{
+  flex:1;-webkit-appearance:none;appearance:none;
+  height:4px;background:var(--border2);border-radius:2px;outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--ink);border:2px solid var(--white);
+  cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,0.3);
+}
+.farm-eff-val{
+  font-size:16px;font-weight:800;color:var(--sun);
+  min-width:40px;text-align:right;
+}
+.farm-comparison{display:flex;gap:12px}
+.farm-col{flex:1;text-align:center}
+.farm-bar-wrap{height:100px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
+.farm-bar2{
+  width:48px;border-radius:6px 6px 0 0;
+  transition:height 0.5s cubic-bezier(0.16,1,0.3,1);
+  position:relative;
+}
+.farm-bar2.existing{background:var(--bg2);border:1px solid var(--border)}
+.farm-bar2.arbell2{background:linear-gradient(180deg,var(--sun),var(--sun-dark))}
+.bar-profit-label{
+  position:absolute;top:-26px;left:50%;transform:translateX(-50%);
+  font-size:11px;font-weight:800;color:var(--ink);white-space:nowrap;
+}
+.farm-col-label{font-size:12px;font-weight:600;color:var(--muted)}
+.farm-col-sub{font-size:11px;color:var(--border2)}
+
+/* ── ROADMAP ── */
+#roadmap{background:var(--white)}
+.roadmap-track2{
+  display:flex;gap:12px;margin-top:56px;
+  overflow-x:auto;padding-bottom:8px;
+}
+.rm2{
+  flex:1;min-width:140px;
+  display:flex;flex-direction:column;
+  position:relative;
+}
+.rm2-connector{
+  position:absolute;top:14px;left:50%;right:-50%;
+  height:1px;
+  background:var(--border);
+  z-index:0;
+}
+.rm2:last-child .rm2-connector{display:none}
+.rm2-dot-wrap{
+  display:flex;justify-content:center;margin-bottom:14px;position:relative;z-index:1;
+}
+.rm2-dot{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;
+  flex-shrink:0;
+  border:2px solid;
+}
+.rm2-dot.done{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.rm2-dot.now{
+  background:var(--sun);border-color:var(--sun);color:var(--white);
+  box-shadow:0 0 0 5px var(--sun-mid);
+  animation:pulseRm 2s ease-in-out infinite;
+}
+@keyframes pulseRm{0%,100%{box-shadow:0 0 0 5px var(--sun-mid)}50%{box-shadow:0 0 0 10px rgba(232,131,10,0)}}
+.rm2-dot.future{background:var(--white);border-color:var(--border2);color:var(--muted)}
+.rm2-card{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px 16px;
+  flex:1;transition:border-color 0.2s,box-shadow 0.2s;
+}
+.rm2-card.now{border-color:var(--sun-mid);background:var(--sun-light)}
+.rm2:hover .rm2-card{border-color:var(--border2);box-shadow:var(--shadow)}
+.rm2-date{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.3px;margin-bottom:5px;text-transform:uppercase}
+.rm2-date.now{color:var(--sun)}
+.rm2-title2{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.rm2-desc2{font-size:11px;color:var(--muted);line-height:1.5}
+.rm2-trl{
+  display:inline-flex;margin-top:8px;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:5px;padding:2px 7px;
+  font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.5px;
+}
+.rm2-trl.now{background:rgba(232,131,10,0.12);border-color:var(--sun-mid);color:var(--sun-dark)}
+.rm2-trl.done{background:var(--ink);border-color:var(--ink);color:var(--white)}
+
+/* ── TEAM ── */
+#team{background:var(--bg)}
+.team-grid2{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:16px;margin-top:56px;
+}
+.team-card2{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:24px;
+  transition:border-color 0.2s,box-shadow 0.2s,transform 0.2s;
+  overflow:hidden;
+}
+.team-card2:hover{
+  border-color:var(--border2);
+  box-shadow:var(--shadow);
+  transform:translateY(-3px);
+}
+.team-avatar2{
+  width:52px;height:52px;border-radius:14px;
+  background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;color:var(--muted);
+  margin-bottom:14px;border:1px solid var(--border);
+  letter-spacing:-0.5px;
+}
+.team-name2{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:2px;letter-spacing:-0.3px}
+.team-role2{
+  display:inline-flex;
+  background:var(--sun-light);border:1px solid var(--sun-mid);
+  border-radius:6px;padding:3px 9px;
+  font-size:11px;font-weight:700;color:var(--sun-dark);
+  margin-bottom:12px;
+}
+.team-bio2{font-size:12px;color:var(--muted);line-height:1.55}
+
+.adv-section{margin-top:48px}
+.adv-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.3px;text-transform:uppercase;margin-bottom:16px}
+.adv-grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.adv2{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:18px 20px;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.adv2:hover{border-color:var(--border2);transform:translateY(-2px)}
+.adv2-name{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.adv2-role{font-size:11px;font-weight:700;color:var(--sun-dark);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.3px}
+.adv2-bio{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ── AWARDS ── */
+#awards{
+  background:var(--white);
+  border-top:1px solid var(--border);
+  padding:56px 48px;
+}
+.awards-flex{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.award2{
+  display:flex;align-items:center;gap:12px;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:100px;padding:10px 20px;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.award2:hover{border-color:var(--border2);box-shadow:var(--shadow)}
+.award2-emoji{font-size:18px}
+.award2-name{font-size:13px;font-weight:700;color:var(--ink)}
+.award2-sub{font-size:11px;color:var(--muted)}
+
+/* ── CTA FINAL ── */
+#cta-final{
+  background:var(--ink);
+  padding:96px 48px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+#cta-final::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 700px 500px at 50% 0%,rgba(232,131,10,0.12) 0%,transparent 60%);
+  pointer-events:none;
+}
+.cta-tag2{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:100px;padding:5px 14px;
+  font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);
+  margin-bottom:24px;
+}
+.cta-tag2 .dot{width:5px;height:5px;border-radius:50%;background:var(--sun);animation:pulse 2s infinite}
+.cta-h2{
+  font-size:clamp(40px,6vw,80px);font-weight:800;
+  letter-spacing:-3px;line-height:1;
+  color:var(--white);margin-bottom:18px;
+}
+.cta-h2 em{
+  font-family:'Instrument Serif',serif;
+  font-style:italic;font-weight:400;
+  color:var(--sun);
+}
+.cta-p{
+  font-size:17px;font-weight:400;color:rgba(255,255,255,0.5);
+  line-height:1.65;max-width:560px;margin:0 auto 36px;
+}
+.cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-white{
+  background:var(--white);color:var(--ink);
+  font-size:14px;font-weight:700;
+  padding:14px 28px;border-radius:12px;text-decoration:none;
+  transition:all 0.2s;display:inline-flex;align-items:center;gap:7px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.25);
+}
+.btn-white:hover{background:#f0ede8;transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.3)}
+.btn-ghost-white{
+  background:transparent;color:rgba(255,255,255,0.7);
+  font-size:14px;font-weight:600;
+  padding:14px 28px;border-radius:12px;text-decoration:none;
+  border:1px solid rgba(255,255,255,0.15);
+  transition:all 0.2s;
+}
+.btn-ghost-white:hover{background:rgba(255,255,255,0.06);color:var(--white);border-color:rgba(255,255,255,0.3)}
+.cta-contact2{
+  margin-top:32px;
+  font-size:14px;font-weight:500;color:rgba(255,255,255,0.35);
+}
+.cta-contact2 a{color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s}
+.cta-contact2 a:hover{color:var(--sun)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding:28px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-logo2{font-size:15px;font-weight:800;color:rgba(255,255,255,0.3);letter-spacing:-0.3px}
+.footer-copy2{font-size:12px;color:rgba(255,255,255,0.2)}
+.footer-links2{display:flex;gap:20px}
+.footer-link2{font-size:13px;color:rgba(255,255,255,0.3);text-decoration:none;transition:color 0.2s}
+.footer-link2:hover{color:rgba(255,255,255,0.7)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.08s}
+.reveal-delay-2{transition-delay:0.16s}
+.reveal-delay-3{transition-delay:0.24s}
+.reveal-delay-4{transition-delay:0.32s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  #hero{grid-template-columns:1fr;min-height:auto;padding:48px 20px 56px}
+  .hero-visual{display:none}
+  #logos,.section,.section-sm,#numbers,#quote,#awards,#cta-final{padding-left:20px;padding-right:20px}
+  .problem-layout,.solution-layout,.tech-layout,.market-layout{grid-template-columns:1fr;gap:32px}
+  .numbers-inner{grid-template-columns:1fr 1fr}
+  .team-grid2{grid-template-columns:1fr 1fr}
+  .adv-grid2{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:12px;text-align:center;padding:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="4" fill="#E8830A"/>
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke="#E8830A" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="nav-logo-name">Arbell Energy</span>
+  </a>
+  <div class="nav-links">
+    <a href="#solution" class="nav-link">Technology</a>
+    <a href="#market" class="nav-link">Market</a>
+    <a href="#roadmap" class="nav-link">Roadmap</a>
+    <a href="#team" class="nav-link">Team</a>
+    <a href="#cta-final" class="nav-cta">Investor Deck →</a>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-left">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Seed Round Open · $8M · TRL 5
+    </div>
+    <h1 class="hero-h1">
+      The Silicon Ceiling<br>Is 30%.<br>We Built What<br>Comes <em>Next.</em>
+    </h1>
+    <p class="hero-sub">
+      Arbell Energy has developed a printed quantum dot solar film that surpasses the physical limits of silicon — delivering up to 90% conversion efficiency, manufacturable at 85°C on existing coating infrastructure.
+    </p>
+    <div class="hero-actions">
+      <a href="#cta-final" class="btn-primary">Request Investor Deck →</a>
+      <a href="#solution" class="btn-secondary">Explore Technology</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat">
+        <div class="h-stat-val"><span id="s1">90</span><span style="font-size:16px">%</span></div>
+        <div class="h-stat-label">Theoretical<br>efficiency limit</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-val"><span>6</span><span style="font-size:16px;color:var(--muted)">×</span></div>
+        <div class="h-stat-label">Farm profit<br>multiplier</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-val">$<span>3.6</span><span style="font-size:16px">B</span></div>
+        <div class="h-stat-label">Retrofit SAM<br>2026</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-val"><span>3</span><span style="font-size:16px;color:var(--muted)">+</span></div>
+        <div class="h-stat-label">Years with<br>TNO partner</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div style="position:relative">
+      <div class="hero-img-wrap">
+        <div class="hero-img-panel">
+          <div class="solar-illustration"></div>
+          <div class="solar-grid"></div>
+          <div class="solar-circle"></div>
+          <div class="solar-circle"></div>
+          <div class="solar-circle"></div>
+        </div>
+        <div class="hero-card-float">
+          <div class="hcf-label">Farm Annual Profit · Arbell</div>
+          <div class="hcf-val">$860K</div>
+          <div class="hcf-sub">
+            <svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1l1.5 3h3l-2.4 1.8.9 3L6 7.2 3 8.8l.9-3L1.5 4h3z" fill="#1A7A4A"/></svg>
+            vs $100K with existing panels
+          </div>
+        </div>
+      </div>
+      <div class="hero-card-float2">
+        <div class="hcf2-label">Manufacturing Temp</div>
+        <div class="hcf2-row">
+          <div class="hcf2-icon">🌡️</div>
+          <div>
+            <div class="hcf2-val">85°C</div>
+            <div class="hcf2-sub">vs 1,400°C silicon</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ LOGOS ══════════ -->
+<div id="logos">
+  <span class="logos-label">Validated by</span>
+  <div class="logo-item">
+    <div class="logo-icon">🔬</div>
+    <span class="logo-text">TNO · Europe's Leading Solar Institute</span>
+  </div>
+  <div class="logo-item">
+    <div class="logo-icon">🎓</div>
+    <span class="logo-text">Ben-Gurion University</span>
+  </div>
+  <div class="logo-item">
+    <div class="logo-icon">🏆</div>
+    <span class="logo-text">Honda Xcelerator Ventures</span>
+  </div>
+  <div class="logo-item">
+    <div class="logo-icon">🌿</div>
+    <span class="logo-text">EcoMotion 2023 · 1st Place</span>
+  </div>
+  <div class="logo-item">
+    <div class="logo-icon">🌍</div>
+    <span class="logo-text">Startup Tank Climate Tech</span>
+  </div>
+  <div class="logo-item">
+    <div class="logo-icon">📜</div>
+    <span class="logo-text">Global Patent Portfolio · IL · US · EU</span>
+  </div>
+</div>
+
+<!-- ══════════ PROBLEM ══════════ -->
+<section id="problem" class="section">
+  <div class="s-chip reveal"><span class="dot"></span> The Problem</div>
+  <h2 class="s-h2 reveal reveal-delay-1">Solar is <em>infinite.</em><br>The technology wasn't.</h2>
+  <div class="problem-layout">
+    <div class="reveal reveal-delay-2">
+      <p class="problem-intro">
+        Silicon solar has dominated for <strong>60 years</strong>. Today it faces three structural limitations that no incremental improvement can solve — because they are baked into <strong>the physics of silicon itself.</strong>
+      </p>
+      <div style="margin-top:28px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px;overflow:hidden;position:relative">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);margin-bottom:10px">The Shockley-Queisser Barrier</div>
+        <div style="font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-1px;margin-bottom:4px">30% <span style="font-size:16px;color:var(--muted);font-weight:500">hard ceiling</span></div>
+        <div style="font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:20px">A single-junction silicon cell physically cannot convert more than 30% of sunlight. Every photon above the bandgap wastes its excess energy as heat. This is not an engineering problem — it is a law of physics.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--muted)">Silicon today: 20–22%</span>
+          <span style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--muted)">Silicon limit: 30%</span>
+          <span style="background:var(--sun-light);border:1px solid var(--sun-mid);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--sun-dark)">QD potential: 90%</span>
+        </div>
+      </div>
+    </div>
+    <div class="problem-cards">
+      <div class="prob-card reveal reveal-delay-2">
+        <div class="prob-num">01</div>
+        <div>
+          <div class="prob-title">Efficiency Ceiling</div>
+          <div class="prob-body">Silicon converts only ~22% of sunlight. 78% is lost as heat — permanently. This cannot be engineered away within silicon's physics.</div>
+        </div>
+      </div>
+      <div class="prob-card reveal reveal-delay-3">
+        <div class="prob-num">02</div>
+        <div>
+          <div class="prob-title">Commodity Death Spiral</div>
+          <div class="prob-body">All manufacturers use identical silicon technology. Products are undifferentiated. Top vendors average just 3% net margin. No capital for innovation.</div>
+        </div>
+      </div>
+      <div class="prob-card reveal reveal-delay-4">
+        <div class="prob-num">03</div>
+        <div>
+          <div class="prob-title">Deployment Constraints</div>
+          <div class="prob-body">Silicon panels are rigid, heavy, and opaque. Buildings, vehicles, and curved structures remain untouched — trillions of deployable surface meters inaccessible.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SOLUTION ══════════ -->
+<section id="solution" class="section" style="background:var(--bg)">
+  <div class="s-chip reveal"><span class="dot"></span> The Solution</div>
+  <h2 class="s-h2 reveal reveal-delay-1"><em>Quantum dot film.</em><br>Printed like ink.<br>Powers everything.</h2>
+  <div class="solution-layout">
+    <div class="solution-visual reveal reveal-delay-1">
+      <div class="sv-top">
+        <div class="sv-top-label">Efficiency Comparison</div>
+        <div class="eff-bars" id="eff-bars-section">
+          <div class="eff-row2">
+            <div class="eff-meta">
+              <span class="eff-name2">Common Silicon</span>
+              <span class="eff-pct2">22% (limit: 30%)</span>
+            </div>
+            <div class="eff-track"><div class="eff-fill ef-si" id="ef1"></div></div>
+          </div>
+          <div class="eff-row2">
+            <div class="eff-meta">
+              <span class="eff-name2">Latest Silicon (Multi-Junction)</span>
+              <span class="eff-pct2">45–60% limit</span>
+            </div>
+            <div class="eff-track"><div class="eff-fill ef-latest" id="ef2"></div></div>
+          </div>
+          <div class="eff-row2">
+            <div class="eff-meta">
+              <span class="eff-name2" style="color:var(--sun-dark);font-weight:800">Arbell Quantum Dot</span>
+              <span class="eff-pct2" style="color:var(--sun-dark)">Up to 90%</span>
+            </div>
+            <div class="eff-track"><div class="eff-fill ef-qd" id="ef3"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sv-bottom">
+        <div class="sv-grid">
+          <div class="sv-item">
+            <div class="sv-icon">⚡</div>
+            <div class="sv-title">MEG Effect</div>
+            <div class="sv-desc">1 photon generates 2+ electrons. Silicon can only produce 1.</div>
+          </div>
+          <div class="sv-item">
+            <div class="sv-icon">🖨️</div>
+            <div class="sv-title">Printed at 85°C</div>
+            <div class="sv-desc">Roll-to-roll ink process. Silicon requires 1,400°C furnaces.</div>
+          </div>
+          <div class="sv-item">
+            <div class="sv-icon">🌊</div>
+            <div class="sv-title">Ultra-Thin Film</div>
+            <div class="sv-desc">30nm transparent layer. Flexible, lightweight, any surface.</div>
+          </div>
+          <div class="sv-item">
+            <div class="sv-icon">🛡️</div>
+            <div class="sv-title">15yr Durability</div>
+            <div class="sv-desc">TNO-validated. 15× longer than perovskite alternatives.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="solution-content reveal reveal-delay-2">
+      <p class="s-p" style="margin-bottom:28px">Using the quantum dot effect, Arbell has engineered a solar ink that overcomes every core limitation of today's photovoltaic technology — not incrementally, but categorically.</p>
+      <div class="pillar-list">
+        <div class="pillar2">
+          <div class="pillar2-icon">🎯</div>
+          <div>
+            <div class="pillar2-title">Up to 90% Conversion Efficiency</div>
+            <div class="pillar2-body">3× beyond silicon's physical limit. Tunable bandgap absorbs the full spectrum from UV to near-infrared. Multiple Exciton Generation produces 2+ electrons per photon.</div>
+          </div>
+        </div>
+        <div class="pillar2">
+          <div class="pillar2-icon">🏭</div>
+          <div>
+            <div class="pillar2-title">Low-Cost & Scalable Manufacturing</div>
+            <div class="pillar2-body">Non-silicon, ink-based production. Roll-to-roll printing at 85°C using existing factory infrastructure. No complex crystal growth. Pre-made nanocrystals — just switch coating methods.</div>
+          </div>
+        </div>
+        <div class="pillar2">
+          <div class="pillar2-icon">🌊</div>
+          <div>
+            <div class="pillar2-title">Light, Flexible & Transparent</div>
+            <div class="pillar2-body">Ultra-thin 30nm film integrates into glass, vehicles, curved structures. Transparent variants enable BIPV. A 25-acre farm's output in a building facade.</div>
+          </div>
+        </div>
+        <div class="pillar2">
+          <div class="pillar2-icon">📋</div>
+          <div>
+            <div class="pillar2-title">Globally Protected IP</div>
+            <div class="pillar2-body">Novel single-junction multi-chromatic QD architecture. Granted patents in Israel. Pending in US and EU. Endorsed by IP Hall of Fame inductee Ruud Peters (ex-Philips Chief IP Officer).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ NUMBERS BAND ══════════ -->
+<section id="numbers">
+  <div class="numbers-inner">
+    <div class="n-cell reveal">
+      <div class="n-big"><span id="n1">0</span><span>%</span></div>
+      <div class="n-label">Theoretical efficiency</div>
+      <div class="n-desc">3× beyond silicon's physical 30% limit. Enabled by Multiple Exciton Generation.</div>
+    </div>
+    <div class="n-cell reveal reveal-delay-1">
+      <div class="n-big"><span id="n2">0</span><span>×</span></div>
+      <div class="n-label">Farm profit multiplier</div>
+      <div class="n-desc">25-acre PV farm: $100K profit today → $860K with Arbell. Same land.</div>
+    </div>
+    <div class="n-cell reveal reveal-delay-2">
+      <div class="n-big">$<span id="n3">0</span><span>B</span></div>
+      <div class="n-label">Retrofit SAM · 2026</div>
+      <div class="n-desc">230M degrading panels. Arbell sticker: $16 vs $100 for new panel replacement.</div>
+    </div>
+    <div class="n-cell reveal reveal-delay-3">
+      <div class="n-big"><span>$3.3</span><span style="font-size:clamp(22px,2.5vw,32px)">M</span></div>
+      <div class="n-label">Raised to date</div>
+      <div class="n-desc">Backed by strategic and institutional investors. $8M Seed Round now open.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ QUOTE ══════════ -->
+<section id="quote">
+  <div class="quote-inner">
+    <div class="quote-logo reveal">
+      <span>🔬</span> TNO · Europe's Leading Solar Research Institute
+    </div>
+    <div class="quote-text reveal reveal-delay-1">
+      "Arbell Energy are the <span class="quote-highlight">'holy grail'</span> — the first scalable solar cell concept exploiting <span class="quote-highlight">multi-exciton generation.</span>"
+    </div>
+    <div class="quote-divider reveal reveal-delay-2"></div>
+    <div class="quote-attr reveal reveal-delay-2">TNO Official Statement · CETP Application & Research Report · 3+ Year Partnership</div>
+    <div style="margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px" class="reveal reveal-delay-3">
+      <div style="background:white;border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;text-align:left">
+        <div style="font-size:15px;font-weight:600;color:var(--ink);line-height:1.5;font-style:italic;margin-bottom:10px">"This is a breakthrough on a global scale by an inventor who managed to break a barrier that had stood unbroken for nearly half a century."</div>
+        <div style="font-size:12px;font-weight:700;color:var(--sun-dark)">Prof. Ilan Shalish</div>
+        <div style="font-size:11px;color:var(--muted)">Former Harvard Research Associate · Ben-Gurion University ECE</div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;text-align:left">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);margin-bottom:12px">Why TNO's Endorsement Matters</div>
+        <div style="font-size:14px;color:var(--muted);line-height:1.6">TNO is Europe's top independent statutory research organization for solar energy. Their formal endorsement is not a marketing claim — it is a scientific institution's assessed conclusion on technological readiness.</div>
+        <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
+          <span style="background:var(--green-bg);border:1px solid #B8E8D0;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;color:var(--green)">Unbiased Validation</span>
+          <span style="background:var(--green-bg);border:1px solid #B8E8D0;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;color:var(--green)">De-risk R&D</span>
+          <span style="background:var(--green-bg);border:1px solid #B8E8D0;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;color:var(--green)">3+ Years</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TECHNOLOGY ══════════ -->
+<section id="technology" class="section">
+  <div class="s-chip reveal"><span class="dot"></span> Competitive Landscape</div>
+  <h2 class="s-h2 reveal reveal-delay-1">Where <em>Arbell stands</em><br>against every alternative</h2>
+  <div class="tech-layout">
+    <div class="comp-wrap reveal reveal-delay-1">
+      <table class="comp-table2">
+        <thead>
+          <tr>
+            <th>Technology</th>
+            <th>Eff. Limit</th>
+            <th>Durability</th>
+            <th>Mfg. Cost</th>
+            <th>Flexible</th>
+            <th class="arbell-th">Arbell QD</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Silicon Standard</td>
+            <td>30%</td>
+            <td>20–25yr</td>
+            <td>$$$</td>
+            <td class="cross2">✗</td>
+            <td class="arbell-td" rowspan="3" style="vertical-align:middle;text-align:center">
+              <div style="font-size:36px;font-weight:800;color:var(--sun-dark);letter-spacing:-1.5px;line-height:1">90%</div>
+              <div style="font-size:11px;color:var(--muted);margin:4px 0 8px">Theoretical limit</div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span style="background:var(--green-bg);border:1px solid #B8E8D0;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;color:var(--green)">✓ Flexible</span>
+                <span style="background:var(--green-bg);border:1px solid #B8E8D0;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;color:var(--green)">✓ Transparent</span>
+                <span style="background:var(--green-bg);border:1px solid #B8E8D0;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;color:var(--green)">✓ 15yr tested</span>
+                <span style="background:var(--green-bg);border:1px solid #B8E8D0;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;color:var(--green)">✓ Low cost $</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Silicon Multi-Junction</td>
+            <td>45–60%</td>
+            <td>10–15yr</td>
+            <td>$$$$</td>
+            <td class="cross2">✗</td>
+          </tr>
+          <tr>
+            <td>Perovskite</td>
+            <td>50%</td>
+            <td>~1 year</td>
+            <td>$$</td>
+            <td class="check2">✓</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tech-features2">
+      <div class="tf-card reveal reveal-delay-2">
+        <div class="tf-top">
+          <span class="tf-badge">MEG</span>
+          <span class="tf-title2">Multiple Exciton Generation</span>
+        </div>
+        <div class="tf-body2">Quantum dots produce multiple electrical charges from a single photon — a physical phenomenon impossible in silicon. This is the core efficiency breakthrough that no silicon iteration can replicate.</div>
+      </div>
+      <div class="tf-card reveal reveal-delay-3">
+        <div class="tf-top">
+          <span class="tf-badge">INK</span>
+          <span class="tf-title2">Pre-Made Crystal Ink</span>
+        </div>
+        <div class="tf-body2">Crystal formation is separated from device fabrication. This eliminates the fragile scaling step that makes perovskite commercially impractical. Arbell simply switches between existing coating methods — no new infrastructure.</div>
+      </div>
+      <div class="tf-card reveal reveal-delay-4">
+        <div class="tf-top">
+          <span class="tf-badge">IP</span>
+          <span class="tf-title2">Protected Architecture</span>
+        </div>
+        <div class="tf-body2">Global patent portfolio covering Arbell's novel single-junction multi-chromatic QD architecture. Granted in Israel. Pending in US and EU. IP strategy led by Ruud Peters — former Philips Chief IP Officer, 2× IP Hall of Fame inductee.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MARKET ══════════ -->
+<section id="market" class="section">
+  <div class="s-chip reveal"><span class="dot"></span> Market Opportunity</div>
+  <h2 class="s-h2 reveal reveal-delay-1"><em>$300B market.</em><br>3% margins.<br>Same tech since 1960.</h2>
+  <div class="market-layout">
+    <div class="market-left reveal reveal-delay-1">
+      <p class="s-p" style="margin-bottom:28px">The solar panel market is massive, growing at 7.7% CAGR, and entirely controlled by silicon — approaching its physical limits. Arbell enters at two levels.</p>
+      <div class="tam-funnel">
+        <div class="tam-row t1">
+          <div>
+            <div><span class="tam-tag">TAM</span></div>
+            <div class="tam-desc" style="color:rgba(255,255,255,0.5);margin-top:4px">Global solar panel market · 2030</div>
+          </div>
+          <div style="text-align:right">
+            <div class="tam-amount">$300B</div>
+            <div class="tam-desc" style="color:rgba(255,255,255,0.4)">7.7% CAGR</div>
+          </div>
+        </div>
+        <div class="tam-row t2">
+          <div>
+            <div><span class="tam-tag">SAM</span></div>
+            <div class="tam-desc" style="color:rgba(255,255,255,0.45);margin-top:4px">PV Farms + Retrofit · US, EU, JP, IN</div>
+          </div>
+          <div style="text-align:right">
+            <div class="tam-amount">$154B</div>
+            <div class="tam-desc" style="color:rgba(255,255,255,0.35)">2028</div>
+          </div>
+        </div>
+        <div class="tam-row t3">
+          <div>
+            <div><span class="tam-tag t3">SOM · 2026</span></div>
+            <div class="tam-desc" style="margin-top:4px">Retrofit beachhead · 230M panels</div>
+          </div>
+          <div style="text-align:right">
+            <div class="tam-amount t3">$3.6B</div>
+            <div class="tam-desc">$16/sticker</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);margin-bottom:10px">The Commodity Trap</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)">
+          <span>Same tech</span><span style="color:var(--sun)">→</span>
+          <span>Same products</span><span style="color:var(--sun)">→</span>
+          <span>Price race</span><span style="color:var(--sun)">→</span>
+          <span style="color:var(--sun-dark);font-weight:800">3% margin</span>
+        </div>
+        <div style="margin-top:8px;font-size:13px;font-weight:700;color:var(--sun-dark)">Arbell breaks this cycle with performance that cannot be commoditized.</div>
+      </div>
+    </div>
+    <div class="market-right reveal reveal-delay-2">
+      <div class="market-stats-grid">
+        <div class="ms-row">
+          <span class="ms-label2">Top vendor avg. net margin</span>
+          <span class="ms-val2">3%</span>
+        </div>
+        <div class="ms-row">
+          <span class="ms-label2">GW installed pre-2016 (degrading)</span>
+          <span class="ms-val2">91 GW</span>
+        </div>
+        <div class="ms-row">
+          <span class="ms-label2">Revenue loss per panel / year</span>
+          <span class="ms-val2">$6.2</span>
+        </div>
+        <div class="ms-row">
+          <span class="ms-label2">Arbell retrofit price (2sqm sticker)</span>
+          <span class="ms-val2" style="color:var(--sun-dark)">$16</span>
+        </div>
+        <div class="ms-row">
+          <span class="ms-label2">vs. new panel replacement price</span>
+          <span class="ms-val2">~$100</span>
+        </div>
+      </div>
+      <div class="farm-card">
+        <div class="farm-card-title">
+          Live Farm Profit Model
+          <span class="live-pill">● LIVE</span>
+        </div>
+        <div class="farm-sub">Adjust efficiency to see farm economics change in real time</div>
+        <div class="farm-slider-row">
+          <span class="farm-slider-lbl">Panel efficiency</span>
+          <input type="range" id="effSlider" min="22" max="90" value="22">
+          <span class="farm-eff-val" id="effDisplay">22%</span>
+        </div>
+        <div class="farm-comparison">
+          <div class="farm-col">
+            <div class="farm-bar-wrap">
+              <div class="farm-bar2 existing" id="barExisting" style="height:14px">
+                <div class="bar-profit-label" id="labelExisting">$100K</div>
+              </div>
+            </div>
+            <div class="farm-col-label">Existing</div>
+            <div class="farm-col-sub">22% efficiency</div>
+          </div>
+          <div class="farm-col">
+            <div class="farm-bar-wrap">
+              <div class="farm-bar2 arbell2" id="barArbell" style="height:14px">
+                <div class="bar-profit-label" id="labelArbell" style="color:var(--sun-dark)">$100K</div>
+              </div>
+            </div>
+            <div class="farm-col-label" style="color:var(--sun-dark);font-weight:800">Arbell</div>
+            <div class="farm-col-sub" id="effSubLabel">22% efficiency</div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:10px">¹ 25 Acre US PV farm · 25% capacity factor · $58/MWh · 25% panel cost reduction with Arbell</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ROADMAP ══════════ -->
+<section id="roadmap" class="section" style="background:var(--white)">
+  <div class="s-chip reveal"><span class="dot"></span> Technology Roadmap</div>
+  <h2 class="s-h2 reveal reveal-delay-1">From lab to <em>manufacturing.</em><br>Milestone by milestone.</h2>
+  <div class="roadmap-track2 reveal">
+    <div class="rm2">
+      <div class="rm2-connector"></div>
+      <div class="rm2-dot-wrap"><div class="rm2-dot done">✓</div></div>
+      <div class="rm2-card">
+        <div class="rm2-date">2021</div>
+        <div class="rm2-title2">Research Start</div>
+        <div class="rm2-desc2">Begin nanocrystal QD architecture for solar applications</div>
+        <span class="rm2-trl done">TRL 2</span>
+      </div>
+    </div>
+    <div class="rm2">
+      <div class="rm2-connector"></div>
+      <div class="rm2-dot-wrap"><div class="rm2-dot done">✓</div></div>
+      <div class="rm2-card">
+        <div class="rm2-date">Q4 2023</div>
+        <div class="rm2-title2">First Device</div>
+        <div class="rm2-desc2">3×3cm · 2.5% eff · 85% transparent · 30nm thin</div>
+        <span class="rm2-trl done">TRL 3</span>
+      </div>
+    </div>
+    <div class="rm2">
+      <div class="rm2-connector"></div>
+      <div class="rm2-dot-wrap"><div class="rm2-dot done">✓</div></div>
+      <div class="rm2-card">
+        <div class="rm2-date">Q3–Q4 2024</div>
+        <div class="rm2-title2">Scale-Up + Durability</div>
+        <div class="rm2-desc2">15×15cm device. 15-year lifespan validated</div>
+        <span class="rm2-trl done">TRL 5</span>
+      </div>
+    </div>
+    <div class="rm2">
+      <div class="rm2-connector"></div>
+      <div class="rm2-dot-wrap"><div class="rm2-dot now">●</div></div>
+      <div class="rm2-card now">
+        <div class="rm2-date now">NOW · Q4 2025</div>
+        <div class="rm2-title2">Materials Optimization</div>
+        <div class="rm2-desc2">NW University collaboration. Advanced materials for efficiency + lifespan boost</div>
+        <span class="rm2-trl now">TRL 5</span>
+      </div>
+    </div>
+    <div class="rm2">
+      <div class="rm2-connector"></div>
+      <div class="rm2-dot-wrap"><div class="rm2-dot future">○</div></div>
+      <div class="rm2-card">
+        <div class="rm2-date">Q4 2026</div>
+        <div class="rm2-title2">Transparent 8%</div>
+        <div class="rm2-desc2">Retrofit-ready technology. First beachhead market entry</div>
+        <span class="rm2-trl">TRL 6</span>
+      </div>
+    </div>
+    <div class="rm2">
+      <div class="rm2-connector"></div>
+      <div class="rm2-dot-wrap"><div class="rm2-dot future">○</div></div>
+      <div class="rm2-card">
+        <div class="rm2-date">Q2 2027</div>
+        <div class="rm2-title2">25% Efficiency</div>
+        <div class="rm2-desc2">Outcompete silicon. Path to 45–55% demonstrated</div>
+        <span class="rm2-trl">TRL 8</span>
+      </div>
+    </div>
+    <div class="rm2">
+      <div class="rm2-connector"></div>
+      <div class="rm2-dot-wrap"><div class="rm2-dot future">○</div></div>
+      <div class="rm2-card">
+        <div class="rm2-date">Q1 2028</div>
+        <div class="rm2-title2">Mfg. Ready</div>
+        <div class="rm2-desc2">R2R machine models. Large-scale OEM partner deployment</div>
+        <span class="rm2-trl">TRL 9</span>
+      </div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px" class="reveal">
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);margin-bottom:8px">Equity Raise</div>
+      <div style="font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-1px">$5M</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px">Tech validation · Manufacturing pilot · Market penetration · IP expansion</div>
+    </div>
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);margin-bottom:8px">Non-Dilutive Grants</div>
+      <div style="font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-1px">$3M</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px">BIRD + EU grant applications in progress. Reduces equity dilution.</div>
+    </div>
+    <div style="background:var(--sun-light);border:1px solid var(--sun-mid);border-radius:var(--r-lg);padding:24px">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--sun-dark);margin-bottom:8px">Outcome in 24 months</div>
+      <div style="font-size:28px;font-weight:800;color:var(--sun-dark);letter-spacing:-1px">TRL 5→8</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px">Manufacturing-ready. Validated efficiency. First commercial pilots. Series A–ready.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TEAM ══════════ -->
+<section id="team" class="section">
+  <div class="s-chip reveal"><span class="dot"></span> The Team</div>
+  <h2 class="s-h2 reveal reveal-delay-1">The people who will<br><em>execute</em> this roadmap</h2>
+  <div class="team-grid2">
+    <div class="team-card2 reveal reveal-delay-1">
+      <div class="team-avatar2">LB</div>
+      <div class="team-name2">Lior Bar-Shalom</div>
+      <div class="team-role2">Co-Founder & CEO</div>
+      <div class="team-bio2">International entrepreneur with proven track record in strategic alliances and commercialization of advanced innovations. B.A. Business Management, Ruppin Academic Center.</div>
+    </div>
+    <div class="team-card2 reveal reveal-delay-2">
+      <div class="team-avatar2">MA</div>
+      <div class="team-name2">Matan Arbell</div>
+      <div class="team-role2">Co-Founder & CTO</div>
+      <div class="team-bio2">Electrical engineer & nanotechnology scientist. M.Sc. Electro-Optical Engineering, Ben-Gurion University. Decade at Broadcom developing silicon chips.</div>
+    </div>
+    <div class="team-card2 reveal reveal-delay-3">
+      <div class="team-avatar2">RL</div>
+      <div class="team-name2">Ronen Lago</div>
+      <div class="team-role2">Chief Strategy</div>
+      <div class="team-bio2">20+ years leading breakthrough technologies. Former Head of Security & Innovation at Daimler AG. CTO at Lockheed Martin and Israel Aerospace Industries. 2+ successful exits.</div>
+    </div>
+    <div class="team-card2 reveal reveal-delay-4">
+      <div class="team-avatar2">YA</div>
+      <div class="team-name2">Yarden Arad</div>
+      <div class="team-role2">R&D & Product</div>
+      <div class="team-bio2">Cum Laude, B.Sc. Materials Engineering & Physics, Technion. Experience at H2Pro and Helios. Led cross-functional teams from concept to implementation.</div>
+    </div>
+  </div>
+  <div class="adv-section reveal">
+    <div class="adv-label">Advisory Board</div>
+    <div class="adv-grid2">
+      <div class="adv2">
+        <div class="adv2-name">Ruud Peters</div>
+        <div class="adv2-role">IP & Business Consultant</div>
+        <div class="adv2-bio">Former Chief IP Officer, Philips. Twice inducted into the IP Hall of Fame. Built one of the world's most profitable IP operations.</div>
+      </div>
+      <div class="adv2">
+        <div class="adv2-name">Dr. Daniella Atzmony</div>
+        <div class="adv2-role">Patent Law & Innovation</div>
+        <div class="adv2-bio">Veteran patent attorney & startup adviser. CISO at Biostaq.IO. Chair of Israel's Forum of In-House IP Managers.</div>
+      </div>
+      <div class="adv2">
+        <div class="adv2-name">Zvi Hauser</div>
+        <div class="adv2-role">Japan-Israel Relations</div>
+        <div class="adv2-bio">30 years experience including Israeli Secretary of State. Co-founder Japan-Israel Innovation Platform.</div>
+      </div>
+      <div class="adv2">
+        <div class="adv2-name">Prof. Dr. Heiko Seif</div>
+        <div class="adv2-role">Space & Mobility Innovation</div>
+        <div class="adv2-bio">PhD engineer. Former BMW Group executive. Founder Alpha Build GmbH. Galileo Masters space-tech jury member.</div>
+      </div>
+      <div class="adv2">
+        <div class="adv2-name">Amit Paz</div>
+        <div class="adv2-role">Utility-Scale Solar</div>
+        <div class="adv2-bio">Co-founder of Enlight. Senior roles at Enlight and Baran Group. MBA Reichman, B.Sc. Civil Engineering, Technion.</div>
+      </div>
+      <div class="adv2">
+        <div class="adv2-name">Oded Shafir</div>
+        <div class="adv2-role">Business Strategy</div>
+        <div class="adv2-bio">Former Partner at Shaldor. Advised companies from startups to $5B+ global corporations. Dual summa cum laude, Technion. MBA Tel Aviv University.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ AWARDS ══════════ -->
+<section id="awards">
+  <div class="s-chip reveal"><span class="dot"></span> Recognition</div>
+  <div class="awards-flex">
+    <div class="award2 reveal">
+      <span class="award2-emoji">🏆</span>
+      <div>
+        <div class="award2-name">1st Place · EcoMotion 2023</div>
+        <div class="award2-sub">Leading mobility innovation competition</div>
+      </div>
+    </div>
+    <div class="award2 reveal reveal-delay-1">
+      <span class="award2-emoji">🥇</span>
+      <div>
+        <div class="award2-name">Honda Xcelerator Ventures Winner</div>
+        <div class="award2-sub">2050 Vision Challenge</div>
+      </div>
+    </div>
+    <div class="award2 reveal reveal-delay-2">
+      <span class="award2-emoji">🌍</span>
+      <div>
+        <div class="award2-name">1st Place · Startup Tank Climate Tech 2023</div>
+        <div class="award2-sub">Top-ranked global climate tech investor pitch</div>
+      </div>
+    </div>
+    <div class="award2 reveal reveal-delay-3">
+      <span class="award2-emoji">🚀</span>
+      <div>
+        <div class="award2-name">Space Innovation Finalist</div>
+        <div class="award2-sub">Space-grade solar breakthrough</div>
+      </div>
+    </div>
+    <div class="award2 reveal reveal-delay-4">
+      <span class="award2-emoji">💼</span>
+      <div>
+        <div class="award2-name">Backed by Strategic Investors</div>
+        <div class="award2-sub">$3.3M raised · Institutional + strategic</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA FINAL ══════════ -->
+<section id="cta-final">
+  <div class="cta-tag2 reveal"><span class="dot"></span> $8M Seed Round · Strategic Allocations Available</div>
+  <h2 class="cta-h2 reveal reveal-delay-1">$8M to prove<br>what TNO already<br><em>validated.</em></h2>
+  <p class="cta-p reveal reveal-delay-2">Five de-risking milestones. 24 months. TRL 5 → TRL 8. First commercial pilots. Manufacturing readiness. A Series A on the back of independently validated technology.</p>
+  <div class="cta-actions reveal reveal-delay-3">
+    <a href="mailto:lior@arbellenergy.com" class="btn-white">Request Investor Deck →</a>
+    <a href="mailto:lior@arbellenergy.com" class="btn-ghost-white">Partner Inquiry</a>
+  </div>
+  <div class="cta-contact2 reveal reveal-delay-4">
+    <a href="mailto:lior@arbellenergy.com">lior@arbellenergy.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.arbellenergy.com" target="_blank">www.arbellenergy.com</a>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-logo2">Arbell Energy</div>
+  <div class="footer-copy2">© 2025 Arbell Energy. All rights reserved.</div>
+  <div class="footer-links2">
+    <a href="#solution" class="footer-link2">Technology</a>
+    <a href="#market" class="footer-link2">Market</a>
+    <a href="mailto:lior@arbellenergy.com" class="footer-link2">Contact</a>
+  </div>
+</footer>
+
+<script>
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.1});
+reveals.forEach(r => observer.observe(r));
+
+// ── EFFICIENCY BARS ──
+const effObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      setTimeout(()=>{ document.getElementById('ef1').style.width='22%'; },200);
+      setTimeout(()=>{ document.getElementById('ef2').style.width='55%'; },400);
+      setTimeout(()=>{ document.getElementById('ef3').style.width='90%'; },600);
+      effObserver.disconnect();
+    }
+  });
+},{threshold:0.3});
+const effSec = document.getElementById('eff-bars-section');
+if(effSec) effObserver.observe(effSec);
+
+// ── COUNTERS ──
+function countUp(el, target, duration, isFloat){
+  const steps = 60;
+  const inc = target / steps;
+  let cur = 0;
+  const t = setInterval(()=>{
+    cur += inc;
+    if(cur >= target){ cur = target; clearInterval(t); }
+    el.textContent = isFloat ? cur.toFixed(1) : Math.floor(cur);
+  }, duration/steps);
+}
+const cntObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      setTimeout(()=>countUp(document.getElementById('n1'),90,1400,false),0);
+      setTimeout(()=>countUp(document.getElementById('n2'),6,1400,false),150);
+      setTimeout(()=>countUp(document.getElementById('n3'),3.6,1400,true),300);
+      cntObserver.disconnect();
+    }
+  });
+},{threshold:0.3});
+const numSec = document.getElementById('numbers');
+if(numSec) cntObserver.observe(numSec);
+
+// ── FARM SLIDER ──
+function calcFarmProfit(eff){
+  const baseRevenue = 635;
+  const baseCost = 535;
+  const revenueMultiplier = eff / 22;
+  const panelCostSaving = 120; // 75% of 160 panel cost at 25% cost reduction
+  const newRevenue = baseRevenue * revenueMultiplier;
+  const newCost = baseCost - panelCostSaving;
+  return Math.max(0, Math.round(newRevenue - newCost));
+}
+const slider = document.getElementById('effSlider');
+const effDisplay = document.getElementById('effDisplay');
+const effSubLabel = document.getElementById('effSubLabel');
+const barExisting = document.getElementById('barExisting');
+const barArbell = document.getElementById('barArbell');
+const labelExisting = document.getElementById('labelExisting');
+const labelArbell = document.getElementById('labelArbell');
+
+function updateFarm(val){
+  const eff = parseInt(val);
+  effDisplay.textContent = eff + '%';
+  effSubLabel.textContent = eff + '% eff.';
+  const profit = calcFarmProfit(eff);
+  const maxProfit = 900;
+  const existingH = Math.max(8, (100 / maxProfit) * 96);
+  const arbellH = Math.max(8, (profit / maxProfit) * 96);
+  barExisting.style.height = existingH + 'px';
+  barArbell.style.height = arbellH + 'px';
+  labelExisting.textContent = '$100K';
+  labelArbell.textContent = '$' + profit + 'K';
+}
+if(slider){
+  slider.addEventListener('input', e => updateFarm(e.target.value));
+  updateFarm(22);
+}
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+</script>
+</body>
+</html>
