@@ -38,22 +38,22 @@ export function TeamMemberCard({ member }: { member: Member }) {
       <div className="mb-0.5 text-[14px] font-extrabold leading-tight tracking-tight text-ink">
         {member.name}
       </div>
-      <div className="mb-3 inline-flex rounded-md border border-[var(--sun-mid)] bg-[var(--sun-light)] px-2 py-0.5 text-[11px] font-bold text-[var(--sun-dark)]">
+      <div className="mb-2 inline-flex rounded-md border border-[var(--sun-mid)] bg-[var(--sun-light)] px-2 py-0.5 text-[11px] font-bold text-[var(--sun-dark)]">
         {member.role}
       </div>
-      <p className="min-h-0 flex-1 text-xs leading-[1.55] text-muted">{member.bio}</p>
       {member.linkedin ? (
         <a
           href={member.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--sun-dark)] transition-colors hover:text-sun"
+          className="mb-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--sun-dark)] transition-colors hover:text-sun"
           aria-label={`${member.name} on LinkedIn`}
         >
           <Linkedin size={14} strokeWidth={2} />
           LinkedIn
         </a>
       ) : null}
+      <p className="min-h-0 flex-1 text-xs leading-[1.55] text-muted">{member.bio}</p>
     </div>
   );
 }

@@ -11,6 +11,7 @@ const navLinks = [
   { href: "#market", label: "Market" },
   { href: "#roadmap", label: "Roadmap" },
   { href: "#team", label: "Team" },
+  { href: "#news", label: "News" },
 ];
 
 export function Navbar() {
@@ -49,7 +50,7 @@ export function Navbar() {
       </Link>
 
       <div className="hidden items-center gap-0.5 md:flex">
-        {navLinks.slice(0, -1).map((link) => (
+        {navLinks.map((link) => (
           <Link
             key={link.href}
             href={link.href}

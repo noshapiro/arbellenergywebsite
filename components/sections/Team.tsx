@@ -10,7 +10,7 @@ const coreTeam = [
     role: "Co-Founder & CEO",
     bio: "International entrepreneur with proven track record in strategic alliances and commercialization of advanced innovations. B.A. Business Management, Ruppin Academic Center.",
     photo: "/team/lior-bar-shalom.jpg",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/liorbarshalom/",
   },
   {
     initials: "MA",
@@ -18,7 +18,7 @@ const coreTeam = [
     role: "Co-Founder & CTO",
     bio: "Electrical engineer & nanotechnology scientist. M.Sc. Electro-Optical Engineering, Ben-Gurion University. Decade at Broadcom developing silicon chips.",
     photo: "/team/matan-arbell.jpg",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/matanarbell/",
   },
   {
     initials: "RL",
@@ -26,7 +26,7 @@ const coreTeam = [
     role: "Chief Strategy",
     bio: "20+ years leading breakthrough technologies. Former Head of Security & Innovation at Daimler AG. CTO at Lockheed Martin and Israel Aerospace Industries. 2+ successful exits.",
     photo: "/team/ronen-lago.jpg",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/ronenlago/",
   },
   {
     initials: "SS",
@@ -34,7 +34,7 @@ const coreTeam = [
     role: "COO",
     bio: "20+ years leading high-end technology projects, from R&D to field implementation. Mechanical engineer specialized in rapid prototyping. Proven track record of bridging the gap between complex technological capabilities and market demand.",
     photo: "/team/shemel-siman-tov.jpg",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/shemelsimantov/",
   },
   {
     initials: "YA",
@@ -42,7 +42,7 @@ const coreTeam = [
     role: "R&D & Product",
     bio: "Cum Laude, B.Sc. Materials Engineering & Physics, Technion. Experience at H2Pro and Helios. Led cross-functional teams from concept to implementation.",
     photo: "/team/yarden-arad.jpg",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/yardenarad/",
   },
 ];
 
